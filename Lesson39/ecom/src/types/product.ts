@@ -55,6 +55,8 @@ export type Product = {
   stock: number;
   imageUrls: string[];
   isActive: boolean;
+  priceId?: string | null;
+  productId?: string | null;
   createdAt: Date;
   updatedAt: Date;
 };

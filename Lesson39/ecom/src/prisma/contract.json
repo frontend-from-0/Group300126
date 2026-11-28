@@ -141,6 +141,20 @@
                   "kind": "scalar"
                 }
               },
+              "priceId": {
+                "nullable": true,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              },
+              "productId": {
+                "nullable": true,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              },
               "stock": {
                 "nullable": false,
                 "type": {
@@ -186,6 +200,12 @@
                 },
                 "priceCents": {
                   "field": "priceCents"
+                },
+                "priceId": {
+                  "field": "priceId"
+                },
+                "productId": {
+                  "field": "productId"
                 },
                 "stock": {
                   "field": "stock"
@@ -336,6 +356,18 @@
                     },
                     "priceCents": {
                       "bsonType": "int"
+                    },
+                    "priceId": {
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "productId": {
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
                     },
                     "stock": {
                       "bsonType": "int"
@@ -501,7 +533,7 @@
         "kind": "mongo-database"
       }
     },
-    "storageHash": "dcebb8c31fdfd2ed1cc2096a4828acd8c739f551ee4914949cfee93d60c72c54"
+    "storageHash": "f82394568d7675dbc5030f05c1fc3818828ab662c5c401adb70a4cfb65ad1c05"
   },
   "capabilities": {},
   "extensions": {},

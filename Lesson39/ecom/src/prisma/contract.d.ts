@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-mongo/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'dcebb8c31fdfd2ed1cc2096a4828acd8c739f551ee4914949cfee93d60c72c54'>;
+  StorageHashBase<'f82394568d7675dbc5030f05c1fc3818828ab662c5c401adb70a4cfb65ad1c05'>;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'251b3ce23f6c9f561892e7c1af9d2cc941a13d64ba1aa7226b90036b09568cc3'>;
@@ -86,6 +86,8 @@ export namespace Models {
     isActive: FieldOutputTypes['__unbound__']['Product']['isActive'];
     name: FieldOutputTypes['__unbound__']['Product']['name'];
     priceCents: FieldOutputTypes['__unbound__']['Product']['priceCents'];
+    priceId: FieldOutputTypes['__unbound__']['Product']['priceId'];
+    productId: FieldOutputTypes['__unbound__']['Product']['productId'];
     stock: FieldOutputTypes['__unbound__']['Product']['stock'];
     updatedAt: FieldOutputTypes['__unbound__']['Product']['updatedAt'];
     readonly [RelationKeys]?: never;
@@ -150,6 +152,8 @@ type ContractBase = Omit<
                     readonly isActive: { readonly bsonType: 'bool' };
                     readonly name: { readonly bsonType: 'string' };
                     readonly priceCents: { readonly bsonType: 'int' };
+                    readonly priceId: { readonly bsonType: readonly ['null', 'string'] };
+                    readonly productId: { readonly bsonType: readonly ['null', 'string'] };
                     readonly stock: { readonly bsonType: 'int' };
                     readonly updatedAt: { readonly bsonType: 'date' };
                   };
@@ -302,6 +306,14 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/int32@1' };
               };
+              readonly priceId: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly productId: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
               readonly stock: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/int32@1' };
@@ -324,6 +336,8 @@ type ContractBase = Omit<
                 readonly isActive: { readonly field: 'isActive' };
                 readonly name: { readonly field: 'name' };
                 readonly priceCents: { readonly field: 'priceCents' };
+                readonly priceId: { readonly field: 'priceId' };
+                readonly productId: { readonly field: 'productId' };
                 readonly stock: { readonly field: 'stock' };
                 readonly updatedAt: { readonly field: 'updatedAt' };
               };
