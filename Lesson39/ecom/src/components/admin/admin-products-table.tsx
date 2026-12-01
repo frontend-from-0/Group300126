@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
+import { DeleteProductButton } from '@/components/admin/delete-product-button';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
@@ -80,11 +81,10 @@ export async function AdminProductsTable() {
                   <Button asChild variant="outline" size="sm">
                     <Link href={`/admin/products/${product.id}/edit`}>Edit</Link>
                   </Button>
-                  <Button asChild variant="destructive" size="sm">
-                    <Link href={`/admin/products/${product.id}/delete`}>
-                      Delete
-                    </Link>
-                  </Button>
+                  <DeleteProductButton
+                    productId={product.id}
+                    productName={product.name}
+                  />
                 </div>
               </TableCell>
             </TableRow>

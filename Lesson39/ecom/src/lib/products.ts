@@ -1,3 +1,5 @@
+import { del } from '@vercel/blob';
+
 import { parseStorefrontFiltersFromSearchParams } from '@/lib/validation';
 import { FieldOutputTypes } from '@/prisma/contract';
 import { db } from '@/prisma/db';
@@ -35,11 +37,27 @@ export async function getStorefrontProducts(
 }
 
 export async function getAllProducts(): Promise<Product[]> {
-  return [];
+  const products = await db.orm.products.all();
+  return products.map(toAppProduct);
 }
 
-export async function getProductById(_id: string): Promise<Product | null> {
-  return null;
+export async function getProductById(id: string): Promise<Product | null> {
+  const product = await db.orm.products.where({ id }).first();
+  return product ? toAppProduct(product) : null;
+}
+
+export async function deleteProduct(id: string): Promise<boolean> {
+  const product = await getProductById(id);
+  if (!product) {
+    return false;
+  }
+
+  if (product.imageUrls.length > 0) {
+    await del(product.imageUrls);
+  }
+
+  await db.orm.products.where({ id }).delete();
+  return true;
 }
 
 export function parseStorefrontFilters(
@@ -63,7 +81,7 @@ export async function addProduct(
     currency: product.currency,
     category: product.category,
     stock: product.stock,
-    imageUrls: [],
+    imageUrls: product.imageUrls,
     isActive: product.isActive,
     createdAt: now,
     updatedAt: now,
