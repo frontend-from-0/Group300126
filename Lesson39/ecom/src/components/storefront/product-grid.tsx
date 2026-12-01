@@ -36,6 +36,7 @@ export async function ProductGrid({ category, sort }: ProductGridProps) {
           name={product.name}
           description={product.description}
           priceCents={product.priceCents}
+          stripePriceId={product.stripePriceId}
           currency={product.currency}
           category={product.category}
           imageUrl={product.imageUrls[0]}

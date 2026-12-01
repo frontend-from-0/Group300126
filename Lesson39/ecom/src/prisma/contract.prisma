@@ -25,6 +25,7 @@ model Product {
   description String
   priceCents  Int
   currency    Currency
+  stripePriceId String
   category    Category
   stock       Int
   imageUrls   String[]

@@ -11,12 +11,15 @@ import {
 import type { Category, Currency } from '@/prisma/enums';
 import { formatPrice } from '@/types/currency';
 import { formatCategoryLabel } from '@/types/product';
+import { Button } from '../ui/button';
+import { CheckoutButton } from './checkout-button';
 
 type ProductCardProps = {
   id: string;
   name: string;
   description: string;
   priceCents: number;
+  stripePriceId: string;
   currency: Currency;
   category: Category;
   imageUrl?: string;
@@ -26,6 +29,7 @@ export function ProductCard({
   name,
   description,
   priceCents,
+  stripePriceId,
   currency,
   category,
   imageUrl,
@@ -56,9 +60,12 @@ export function ProductCard({
         </div>
         <CardDescription className="line-clamp-2">{description}</CardDescription>
       </CardHeader>
-      <CardFooter className="border-t border-border pt-4">
+      <CardFooter className="border-t border-border pt-4 flex justify-between">
         <p className="text-lg font-semibold text-foreground">{priceLabel}</p>
+        <CheckoutButton stripePriceId={stripePriceId} quantity={1}/>
       </CardFooter>
     </Card>
   );
 }
+
+

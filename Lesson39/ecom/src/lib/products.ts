@@ -15,6 +15,7 @@ export function toAppProduct(product: DbProduct): Product {
     description: product.description,
     priceCents: product.priceCents,
     currency: product.currency,
+    stripePriceId: product.stripePriceId,
     category: product.category,
     stock: product.stock,
     imageUrls: [...product.imageUrls],
@@ -79,6 +80,8 @@ export async function addProduct(
     description: product.description,
     priceCents: product.priceCents,
     currency: product.currency,
+    // TODO: pass it from create new product action!!!
+    stripePriceId: '',
     category: product.category,
     stock: product.stock,
     imageUrls: product.imageUrls,

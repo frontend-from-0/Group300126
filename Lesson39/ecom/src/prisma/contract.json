@@ -148,6 +148,13 @@
                   "kind": "scalar"
                 }
               },
+              "stripePriceId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              },
               "updatedAt": {
                 "nullable": false,
                 "type": {
@@ -189,6 +196,9 @@
                 },
                 "stock": {
                   "field": "stock"
+                },
+                "stripePriceId": {
+                  "field": "stripePriceId"
                 },
                 "updatedAt": {
                   "field": "updatedAt"
@@ -340,6 +350,9 @@
                     "stock": {
                       "bsonType": "int"
                     },
+                    "stripePriceId": {
+                      "bsonType": "string"
+                    },
                     "updatedAt": {
                       "bsonType": "date"
                     }
@@ -355,6 +368,7 @@
                     "name",
                     "priceCents",
                     "stock",
+                    "stripePriceId",
                     "updatedAt"
                   ]
                 },
@@ -501,7 +515,7 @@
         "kind": "mongo-database"
       }
     },
-    "storageHash": "dcebb8c31fdfd2ed1cc2096a4828acd8c739f551ee4914949cfee93d60c72c54"
+    "storageHash": "22a38608d7011409e9a748ceeb6c00d8edecb12a860cc0754964a816ba8a6d26"
   },
   "capabilities": {},
   "extensions": {},
