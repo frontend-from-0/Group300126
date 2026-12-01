@@ -1,5 +1,6 @@
 import Image from 'next/image';
 
+import { CheckoutButton } from '@/components/storefront/checkout-button';
 import { Badge } from '@/components/ui/badge';
 import {
   Card,
@@ -20,6 +21,8 @@ type ProductCardProps = {
   currency: Currency;
   category: Category;
   imageUrl?: string;
+  priceId?: string | null;
+  quantity?: string;
 };
 
 export function ProductCard({
@@ -29,6 +32,8 @@ export function ProductCard({
   currency,
   category,
   imageUrl,
+  priceId,
+  quantity = '1',
 }: ProductCardProps) {
   const priceLabel = formatPrice(priceCents, currency);
 
@@ -56,8 +61,11 @@ export function ProductCard({
         </div>
         <CardDescription className="line-clamp-2">{description}</CardDescription>
       </CardHeader>
-      <CardFooter className="border-t border-border pt-4">
+      <CardFooter className="flex justify-between border-t border-border pt-4">
         <p className="text-lg font-semibold text-foreground">{priceLabel}</p>
+        {priceId ? (
+          <CheckoutButton priceId={priceId} quantity={quantity} />
+        ) : null}
       </CardFooter>
     </Card>
   );
