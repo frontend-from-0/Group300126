@@ -106,7 +106,7 @@ export async function createProduct(
 
   // TODO: call Stripe to create a product and a price, then pass priceId and productId to addProduct below
 
-  await addProduct({
+  const created = await addProduct({
     name: parsed.data.name,
     description: parsed.data.description,
     priceCents: parseInt(parsed.data.price),
@@ -118,7 +118,7 @@ export async function createProduct(
   });
 
   return {
-    success: false,
-    message: 'createProduct is not implemented yet.',
+    success: true,
+    productId: created?.id ?? '',
   };
 }
