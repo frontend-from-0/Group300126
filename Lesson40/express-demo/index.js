@@ -20,6 +20,17 @@ app.get('/greet/:word', (req, res) => {
   }
 });
 
+// Query param example: GET /greet?word=hi -> req.query.word
+app.get('/greet', (req, res) => {
+  console.log(req.query.word);
+  const incomingWord = req.query.word;
+  if (incomingWord) {
+    res.send(`${incomingWord} world!`);
+  } else {
+    res.send('Hello World!');
+  }
+});
+
 app.post('/greet', (req, res) => {
   console.log(req.body);
   res.status(201).json({
