@@ -1,4 +1,4 @@
-const express = require('express');
+import express from 'express';
 
 const app = express();
 
@@ -9,6 +9,8 @@ const myLogger = function (req, res, next) {
 
 app.use(myLogger);
 
+// Parse JSON request bodies so req.body is available
+app.use(express.json());
 
 app.get('/greet/:word', (req, res) => {
   console.log(req.params.word);
@@ -31,12 +33,14 @@ app.get('/greet', (req, res) => {
   }
 });
 
+// Body example: POST /greet with JSON body { "word": "hi" } -> req.body.word
 app.post('/greet', (req, res) => {
   console.log(req.body);
+  const incomingWord = req.body?.word;
   res.status(201).json({
     status: 'success',
     greeting: {
-      word: 'created',
+      word: incomingWord ?? 'created',
     },
   });
 });

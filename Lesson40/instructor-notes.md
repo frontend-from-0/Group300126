@@ -37,8 +37,8 @@
 
 ## Gotchas (verified locally)
 
-- `express-demo` `POST /greet` logs `req.body` as **`undefined`**: there is no `app.use(express.json())`. Good teaching moment – add it live.
-- `GET /greet` (no word) returns Express's 404 HTML; the `else` 'Hello World!' branch never runs because `:word` is required. Use `/greet/:word?` (Express 4) or two routes; in Express 5 optional params are `{/:word}`.
+- Without `app.use(express.json())`, `POST /greet` logs `req.body` as **`undefined`**. Good teaching moment: show `undefined` first, then add the middleware live. The completed `express-demo` already has it, and `POST /greet` reads `req.body.word`.
+- With only `/greet/:word`, `GET /greet` (no word) returns Express's 404 HTML, because `:word` is required. The completed `express-demo` adds a separate `GET /greet` route that reads `req.query.word`.
 - `hello-world.js` uses `import http from 'node:http'` without `"type": "module"`; Node 22+ auto-detects ESM (may print a warning), older Node fails – switch to the commented `require` line if a student is on old Node.
 - `express-demo` uses Express **5**, `express-app` uses Express **4** (`app.use('*', ...)` would need `'/{*splat}'` in Express 5).
 - `npm install` in `express-app` prints `.git can't be found` from husky's `prepare` script – harmless.
