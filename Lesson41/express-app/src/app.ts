@@ -38,3 +38,16 @@ app.use('/v2/', routesV2);
 app.use('*', unknownEndpoint);
 
 export default app;
+
+/**
+ * Checkout endpoint
+ * 
+ * productId, userEmail, quantity  -> V1
+ * 
+ * 
+ * priceId, userId, quantity -> v2
+ * 
+ * Customer -> API (check auth, valide reuqest data, forward request to the correct service layer function) -> Service layer (functions that actially do the buisness logic) -> persistence layer (data storage)
+ * 
+ * 
+ */

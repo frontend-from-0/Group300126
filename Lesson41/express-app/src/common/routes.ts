@@ -6,7 +6,7 @@ const router: Router = Router();
 import userRouter from '../resources/users/routes';
 
 // Higher level routes definition
-router.use('/user', userRouter);
+router.use('/users', userRouter);
 // router.use('/orders', () => {})
 
 export default router;
